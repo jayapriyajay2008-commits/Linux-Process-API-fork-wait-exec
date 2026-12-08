@@ -26,47 +26,42 @@ Test the C Program for the desired output.
 ## C Program to create new process using Linux API system calls fork() and getpid() , getppid() and to print process ID and parent Process ID using Linux API system calls
 
 ```
+cat << 'EOF' > fork_test.c
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
+#include <sys/wait.h>
 
 int main() {
     int pid = fork();
 
-    if (pid == 0) { 
-        printf("I am child, my PID is %d\n", getpid()); 
-        printf("My parent PID is: %d\n", getppid()); 
-        sleep(2);  // Keep child alive for verification
-    } else { 
-        printf("I am parent, my PID is %d\n", getpid()); 
-        wait(NULL); 
+    if (pid == 0) {
+        printf("I am child, my PID is %d\n", getpid());
+        printf("My parent PID is: %d\n", getppid());
+        sleep(2);
+    } else {
+        printf("I am parent, my PID is %d\n", getpid());
+        wait(NULL);
     }
+    
+    return 0;
 }
+EOF
+gcc fork_test.c -o fork_test
+./fork_test
 ```
 
 
-
-
-
-
-
-
-
-
-
-
 ##OUTPUT
-![alt text](image.png)
 
 
-
-
-
+<img width="542" height="223" alt="image" src="https://github.com/user-attachments/assets/f2609cf8-0602-4704-ac72-2b9418e7efd9" />
 
 
 ## C Program to execute Linux system commands using Linux API system calls exec() , exit() , wait() family
 
 ```
+cat << 'EOF' > exec_test.c
 #include <stdio.h>
 #include <stdlib.h>
 #include <sys/types.h>
@@ -107,27 +102,17 @@ int main() {
     printf("Done.\n");
     return 0;
 }
+EOF
+gcc exec_test.c -o exec_test
+./exec_test
 ```
-
-
-
-
-
-
-
-```
-
-
-
-
-
 
 
 
 ##OUTPUT
 
-![alt text](image-2.png)
+<img width="707" height="343" alt="image" src="https://github.com/user-attachments/assets/006fc84f-f3ee-49a5-a407-139bf5aaf6ed" />
 
-
+ 
 # RESULT:
 The programs are executed successfully.
